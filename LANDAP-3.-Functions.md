@@ -43,9 +43,10 @@ ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |B
 
 **[Reply]**
 
-ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |Body Length
 ------|------|-----------|------------------|-----------------|--------|------|-----------
 0xFEEE|      |0x00A1(161)|Camera MAC address|Camera IP address|        |0x0001|0x0138 (312)
+      |
 
 ###3.2 Set Basic Information
 ###3.3 User Verification
