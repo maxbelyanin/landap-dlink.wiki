@@ -3,9 +3,9 @@
 
 ***
 * [1. Overview](/maxbelyanin/landap-dlink/wiki/LANDAP-1.Overview)  
-* [2. Protocol description](/maxbelyanin/landap-dlink/wiki/LANDAP-2.Protocol-description)  
-  * [2.1 Message Formats](/maxbelyanin/landap-dlink/wiki/LANDAP-2.Protocol-description#21-message-formats)  
-  * [2.2 Message Functions](/maxbelyanin/landap-dlink/wiki/LANDAP-2.Protocol-description#22-message-functions)  
+* [2. Protocol description](/maxbelyanin/landap-dlink/wiki/LANDAP-2.-Protocol-description)  
+  * [2.1 Message Formats](/maxbelyanin/landap-dlink/wiki/LANDAP-2.-Protocol-description#21-message-formats)  
+  * [2.2 Message Functions](/maxbelyanin/landap-dlink/wiki/LANDAP-2.-Protocol-description#22-message-functions)  
   * 2.3 Setting result  
   * 2.4 Reliability  
 * 3. Functions  
@@ -31,4 +31,4 @@
   * 3.20 Polling WPS status  
   * 3.21 Get WPS PIN Code  
   * 3.22 Query Network Status  
-* 4 [Error Setting Number Table](/maxbelyanin/landap-dlink/wiki/LANDAP/Error_Setting_Number_Table)  
+* [4. Error Setting Number Table](/maxbelyanin/landap-dlink/wiki/LANDAP-4.-Error-Setting-Number-Table)  
