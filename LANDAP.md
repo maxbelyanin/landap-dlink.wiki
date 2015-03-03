@@ -8,7 +8,7 @@
   * [2.2 Message Functions](/maxbelyanin/landap-dlink/wiki/LANDAP-2.-Protocol-description#22-message-functions)  
   * [2.3 Setting result](/maxbelyanin/landap-dlink/wiki/LANDAP-2.-Protocol-description#23-setting-result)  
   * [2.4 Reliability](/maxbelyanin/landap-dlink/wiki/LANDAP-2.-Protocol-description#24-reliability)  
-* 3. Functions  
+* [3. Functions](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions)  
   * 3.1 Discovery  
   * 3.2 Set Basic Information  
   * 3.3 User Verification  
