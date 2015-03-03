@@ -5,7 +5,7 @@
 ***
 
 All packets transmitted in this protocol are based on the way of broadcasting UDP packet. LANDAP servers (IP-camera or video server) receive packet with port number: 0xF600 (62976).
-#2.1 Message Formats
+##2.1 Message Formats
 **Two message types:**
   - **Request Message:** The packet sent by LANDAP client to request server doing a specific function.
   - **Reply Message:** The packet responded by LANDAP server regard with the request from client.
@@ -45,7 +45,7 @@ Authentication information is required with all **Request Message** (except the 
 >>>>-------------------------------|--------------------------------
 >>>>0(64b)                         |64(64b)
 
-#2.2 Message Functions
+##2.2 Message Functions
 The function is determined by **OP Code**  
 **Basic functions** (all devices support):
 
