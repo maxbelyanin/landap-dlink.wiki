@@ -275,6 +275,40 @@ EOL                     |BF_BINARY |2|                 |0           |End of list
 **Note:** The OP code of “basic functions”(i.e. 0x00A1-0x00A5) should not be listed here
 
 ###3.6 Get Network Advanced Information
+**[Request]**  
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A6(166)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00A6(166)|Camera MAC address|Camera IP address|        |0x0001|0x020D (525)
+**Advance_Network**|
+
+Ret code: 0->OK, else Error code
+
+**Advance_Network:** with the following data structure
+
+Field name              |Field type|Field length (Byte)|Valid values|Description|Default value
+------------------------|----------|-------------------|------------|-----------|-------------
+Reserved                |N/A       |1                  |            |Reserved field|
+PPPoE User‟s ID         |BF_TEXT|64|Null-terminated string of ASCII character|The ID for using with PPPoE service (in plain-text).Maximum length of character is 63.|
+PPPoE User‟s Password   |BF_TEXT|64|Null-terminated string of ASCII character|The ID for using with PPPoE service (in plain-text).Maximum length of character is 63.|
+Advanced Network Settings|BF_BINARY|1|**Bit00:** UPnP Setting (0- Turn off; 1- Turn on); **Bit01:** DDNS Setting (0- Turn off; 1- Turn on); **Bit02:** PPPoE Setting (0- Turn off; 1- Turn on)|Advanced network settings. These flags indicate the current settings of advanced network related services|0
+Operation Status         |BF_BINARY|1|**Bit00:** UPnP Status (0- OFF; 1- ON); **Bit01:** DDNS Status (0- OFF; 1- ON); **Bit02:** PPPoE Status (0- OFF; 1- ON)|The current operation status of advanced network related services|0
+Current DDNS Provider Index|BF_BINARY|1|**0 – 0xFE:** index of item in DDNS provider list; **0xFF:** means the default status, no any DDNS provider being chosen|The index of DDNS service in “DDNS Providers List”|0xFF
+DDNS User‟s ID|BF_TEXT|64|Null-terminated string of ASCII character|The ID for using with DDNS service (in plain-text). Maximum length of character is 63.|
+DDNS User‟s Password|BF_TEXT|64|Null-terminated string of ASCII character|The password for using with DDNS service (in plain-text). Maximum length of character is 63.|
+DDNS Server|BF_TEXT|64|Null-terminated string of ASCII character|The domain name of DDNS server. Maximum length of character is 63.|
+Length of DDNS Providers List|BF_BINARY|1| |the length of the next list, max length is 200|0
+DDNS Providers List|BF_TEXT|Max 200|Null-terminated string of ASCII character|The List of DDNS Provider (separated by ;)|
+
+* - The default value for these fields depends on product specification.
+
 ###3.7 Set Network Advanced Settings
 ###3.8 Get Wireless Information
 ###3.9 Set Wireless Settings
