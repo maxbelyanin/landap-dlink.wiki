@@ -29,10 +29,11 @@
 ###3.1 Discovery
 Search all devices(camera) in the same local network  
 [Request]
-
-ID    |Seq\#|OP Code    |MAC              |IP         |Req Mode|PVer  |Body Length
-------|------|-----------|-----------------|-----------|--------|------|-----------
+For all devices:
+ID    |Seq\# |OP Code    |MAC         |IP      |Req Mode|PVer  |Body Length
+------|------|-----------|------------|--------|--------|------|-----------
 0xFDFD|      |0x00A1(161)|FFFFFFFFFFFF|00000000|0x0000  |0x0001|0x0000
+Or specified device by mac address:
 
 ###3.2 Set Basic Information
 ###3.3 User Verification
