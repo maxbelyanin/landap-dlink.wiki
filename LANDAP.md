@@ -1,0 +1,1 @@
+[СОДЕРЖАНИЕ](/maxbelyanin/web_bd/wiki/Home)
