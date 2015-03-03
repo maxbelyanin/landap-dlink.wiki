@@ -53,27 +53,117 @@ Ret code: 0->OK, else Error code
 **Device_Information:** with the following data structure
 
 Field name              |Field type|Field length (Byte)|Valid values|Description|Default value
-------------------------|----------|
-Brand Name              |BF_TEXT   |
-Product Name (OEM Name) |BF_TEXT   |
-Model Name              |BF_TEXT   |
-Version                 |BF_TEXT   |
-Product Type            |BF_BINARY |
-Product HW Specification|BF_BINARY |
-MAC Address             |BF_BINARY |
-Camera Name             |BF_TEXT   |
-Camera IP               |BF_BINARY |
-Web Port Number         |BF_BINARY |
-Reserved                |BF_BINARY |
-Specify Customized DNS  |BF_BINARY |
-Subnet Mask             |BF_BINARY |
-Default Gateway         |BF_BINARY |
-Primary DNS             |BF_BINARY |
-Secondary DNS           |BF_BINARY |
-DHCP                    |BF_BINARY |
-Date-time               |BF_TEXT   |
-Time-zone               |BF_BINARY |
-Daylight Saving Time    |BF_BINARY |
+------------------------|----------|-------------------|------------|-----------|-------------
+Brand Name              |BF_TEXT   |64|Null-terminated string|The brand of the product. Max length is 63.
+The actual length should depend on camera|
+Product Name (OEM Name) |BF_TEXT   |64|Null-terminated string|The full name of the product. Max length is 63. The actual length should depend on camera.|*
+Model Name              |BF_TEXT   |32|Null-terminated string|The product number|*
+Version                 |BF_TEXT   |32|Null-terminated string|The version of firmware|
+Product Type            |BF_BINARY |2 |**0:** Reserved; **1:** Camera server; **2:** Video server (1port); **3:** Video server (4port); **4:** Reserved|The product type|*
+Product HW Specification|BF_BINARY |4 |**Bit00:** wireless; **Bit01:** Trigger In; **Bit02:** Trigger Out; **Bit03:** Pan-Tilt; **Bit04:** Zoom lens; **Bit05:** reserved|The H/W spec. of the product|*
+MAC Address             |BF_BINARY |6 | |The MAC address of camera|0
+Camera Name             |BF_TEXT   |64|Null-terminated string|Max length is 63. The actual length should depend on camera.|
+Camera IP               |BF_BINARY |4 | | |0
+Web Port Number         |BF_BINARY |2 | |The port number of web service of camera|0
+Reserved                |BF_BINARY |1 | |reserved|0
+Specify Customized DNS  |BF_BINARY |1 |**0:** Normal or DNS is given by DHCP server when DHCP enabled; **1:** DNS is specified by user define| |To indicate that Primary DNS and Secondary DNS is assigned by user‟s setting. This value is valid only when DHCP enabled|0
+Subnet Mask             |BF_BINARY |4 | |The subnet mask|0
+Default Gateway         |BF_BINARY |4 | |The default gateway|0
+Primary DNS             |BF_BINARY |4 | |The primary DNS|0
+Secondary DNS           |BF_BINARY |4 | |The secondary DNS|0
+DHCP                    |BF_BINARY |1 |**0:** disable; **1:** enabled|Camera enabling DHCP|0
+Date-time               |BF_TEXT   |16|Null-terminated string|The real length is 14. Format: YYYYMMDDHHmmss|
+Time-zone               |BF_BINARY |2 | |**If** the value < 256 (Time-zone id format), The low byte: time-zone id: please refer to Table 1; The high byte: 0. **Else** (hour differential with GMT format),The low byte: 0; The high byte: the differential hour with GMT, for example: (+1: 0x1; +2: 0x2; -1: 0xFF; -2: 0xFE)|0
+Daylight Saving Time    |BF_BINARY |1 |**0:** Disable; **1:** Enable; **0xFF:** Not support| |0
+
+* - The default value for these fields depends on product specification.  
+**Table 1.** Time-zone value list
+
+ID  |Time-zone
+----|---------
+2 |(GMT-12:00) International Date Line West
+1 |(GMT-11:00) Midway Island, Samoa
+3 |(GMT-10:00) Hawaii
+4 |(GMT-09:00) Alaska
+5 |(GMT-08:00) Pacific Time (US & Canada)
+6 |(GMT-08:00) Tijuana, Baja California
+7 |(GMT-07:00) Chihuahua, La Paz, Mazatlan
+8 |(GMT-07:00) Mountain Time (US & Canada)
+9 |(GMT-07:00) Arizona
+10|(GMT-06:00) Central America
+11|(GMT-06:00) Guadalajara, Mexico City, Monterrey
+12|(GMT-06:00) Saskatchewan
+13|(GMT-06:00) Central Time (US & Canada)
+14|(GMT-05:00) Bogota, Lima, Quito, Rio Branco
+15|(GMT-05:00) Eastern Time (US & Canada)
+16|(GMT-05:00) Indiana (East)
+17|(GMT-04:00) Caracas, La Paz
+18|(GMT-04:00) Atlantic Time (Canada)
+19|(GMT-04:00) Santiago
+20|(GMT-04:00) Manaus
+21|(GMT-03:30) Newfoundland
+22|(GMT-03:00) Buenos Aires, Georgetown
+23|(GMT-03:00) Brasilia
+24|(GMT-03:00) Greenland
+25|(GMT-03:00) Montevideo
+26|(GMT-02:00) Mid-Atlantic
+27|(GMT-01:00) Azores
+28|(GMT-01:00) Cape Verde Is.
+29|(GMT) Greenwich Mean Time : Dublin, Edinburgh, Lisbon, London
+30|(GMT) Casablanca, Monrovia, Reykjavik
+31|(GMT+01:00) Belgrade, Bratislava, Budapest, Ljubljana, Prague
+32|(GMT+01:00) West Central Africa
+33|(GMT+01:00) Sarajevo, Skopje, Warsaw, Zagreb
+34|(GMT+01:00) Brussels, Copenhagen, Madrid, Paris
+35|(GMT+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna
+36|(GMT+02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius
+37|(GMT+02:00) Athens, Bucharest, Istanbul
+38|(GMT+02:00) Beirut
+39|(GMT+02:00) Harare, Pretoria
+40|(GMT+02:00) Cairo
+41|(GMT+02:00) Minsk
+42|(GMT+02:00) Amman
+43|(GMT+02:00) Windhoek
+44|(GMT+02:00) Jerusalem
+45|(GMT+03:00) Baghdad
+46|(GMT+03:00) Moscow, St. Petersburg, Volgograd
+47|(GMT+03:00) Tbilisi
+48|(GMT+03:00) Nairobi
+49|(GMT+03:00) Kuwait, Riyadh
+50|(GMT+03:30) Tehran
+51|(GMT+04:00) Baku
+52|(GMT+04:00) Abu Dhabi, Muscat
+53|(GMT+04:00) Yerevan
+54|(GMT+04:30) Kabul
+55|(GMT+05:00) Ekaterinburg
+56|(GMT+05:00) Islamabad, Karachi, Tashkent
+57|(GMT+05:30) Chennai, Kolkata, Mumbai, New Delhi
+58|(GMT+05:30) Sri Jayawardenepura
+59|(GMT+05:45) Kathmandu
+60|(GMT+06:00) Astana, Dhaka
+61|(GMT+06:00) Almaty, Novosibirsk
+62|(GMT+06:30) Yangon (Rangoon)
+63|(GMT+07:00) Krasnoyarsk
+64|(GMT+07:00) Bangkok, Hanoi, Jakarta
+65|(GMT+08:00) Beijing, Chongqing, Hong Kong, Urumqi
+66|(GMT+08:00) Taipei
+67|(GMT+08:00) Irkutsk, Ulaan Bataar
+68|(GMT+08:00) Perth
+69|(GMT+08:00) Kuala Lumpur, Singapore
+70|(GMT+09:00) Yakutsk
+71|(GMT+09:00) Osaka, Sapporo, Tokyo
+72|(GMT+09:00) Seoul
+73|(GMT+09:30) Adelaide
+74|(GMT+09:30) Darwin
+75|(GMT+10:00) Hobart
+76|(GMT+10:00) Brisbane
+77|(GMT+10:00) Vladivostok
+78|(GMT+10:00) Canberra, Melbourne, Sydney
+79|(GMT+10:00) Guam, Port Moresby
+80|(GMT+11:00) Magadan, Solomon Is., New Caledonia
+81|(GMT+12:00) Fiji, Kamchatka, Marshall Is.
+82|(GMT+12:00) Auckland, Wellington
+83|(GMT+13:00) Nuku'alofa
 
 ###3.2 Set Basic Information
 ###3.3 User Verification
