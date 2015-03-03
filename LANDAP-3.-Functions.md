@@ -1,7 +1,14 @@
 * [СОДЕРЖАНИЕ](/maxbelyanin/landap-dlink/wiki/Home)
   * [LANDAP](/maxbelyanin/landap-dlink/wiki/LANDAP)
     * [3. Functions](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions)
-      * [3.1 Discovery](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#31-Discovery)
+      * [3.1 Discovery](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#31-discovery)
+      * [3.2 Set Basic Information](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#32-set-basic-information)
+      * [3.3 User Verification](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#33-user-verification)
+      * [3.4 Change Administrator’s ID and Password](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#31-discovery)
+      * [3.5 Query Supported Optional Functions](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#31-discovery)
+      * [3.6 Get Network Advanced Information](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#31-discovery)
+      * [3.7 Set Network Advanced Settings](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#31-discovery)
+      * [3.8 Get Wireless Information](/maxbelyanin/landap-dlink/wiki/LANDAP-3.-Functions#31-discovery)
 
 ***
 
