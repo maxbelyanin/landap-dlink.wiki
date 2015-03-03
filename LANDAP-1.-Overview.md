@@ -1,6 +1,6 @@
 * [СОДЕРЖАНИЕ](/maxbelyanin/landap-dlink/wiki/Home)
   * [LANDAP](/maxbelyanin/landap-dlink/wiki/LANDAP)
-    * [1. Overview](/maxbelyanin/landap-dlink/wiki/LANDAP-1.Overview)
+    * [1. Overview](/maxbelyanin/landap-dlink/wiki/LANDAP-1.-Overview)
 
 ***
 
