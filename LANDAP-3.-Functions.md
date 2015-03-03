@@ -341,6 +341,48 @@ ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |B
 Ret code: 0->OK, else Error code
 
 ###3.8 Get Wireless Information
+
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A8(168)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00A8(168)|Camera MAC address|Camera IP address|        |0x0001|0x00FC (252)
+**Get_Wireless**
+
+Ret code: 0->OK, else Error code
+
+**Get_Wireless:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description|Default value
+----------------|----------|-------------------|------------|-----------|-------------
+Enable Wireless |BF_BINARY |1 |**0:** Disabled; **1:** Enabled|Wireless function status|0
+Wireless Channel|BF_BINARY |1 |**0:** Auto, **otherwise** the number of channel|Current channel of wireless being set.|0
+SSID            |BF_TEXT   |36|Null-terminated string|The SSID of wireless Note: The actual length limit for SSID is 32
+Current Settings|BF_BINARY |4 |**Bit00~03:** Wireless Mode (0-Infrastructure; 1-Ad-hoc); **Bit04~07:** Encryption (0-None; 1-WEP; 2-TKIP; 3-AES; 4-TKIP&AES); **Bit08~11:** Authentication (0-Open; 1-Shared; 2-Open and Shared; 3-WPA-PSK; 4-WPA2; 5-WPA/WPA2); **Bit12~15:** WEP Key Length (0-64bits; 1-128bits); **Bit16~19:** WEP Key Format (0-ASCII; 1-Hex); **Bit20~23:** WEP Default Key (0-WEP Key1; 1-WEP Key2; 2-WEP Key3; 3-WEP Key4); **Bit24~27:** TX Rate (0-Auto; 1-1M; 2-2M; 3-5.5M; 4-11M; 5-6M; 6-9M; 7-12M; 8-18M; 9-24M; 10-36M; 11-48M; 12-54M)|The current settings of wireless.Bit00 means the least significant bit of the value. Note: the possible value of each filed depends on the fields in **“Supported value for wireless settings”** below|0
+WEP Key1        |BF_TEXT   |32|Null-terminated string|The Key1 of WEP Note: The actual length limit for WEP key is 26
+WEP Key2        |BF_TEXT   |32|Null-terminated string|The Key2 of WEP Note: The actual length limit for WEP key is 26
+WEP Key3        |BF_TEXT   |32|Null-terminated string|The Key3 of WEP Note: The actual length limit for WEP key is 26
+WEP Key4        |BF_TEXT   |32|Null-terminated string|The Key4 of WEP Note: The actual length limit for WEP key is 26
+WPA Key         |BF_TEXT   |68|Null-terminated string|The Key of WPA Note: The actual length limit for WPA key is 64
+Supported value for wireless settings:|
+Channel Range   |BF_BINARY |4 |**Bit00-** Channel 1; **Bit01-** Channel 2; **Bit02-** Channel 3; **...**|Bitmask of supported channels. The least significant bit is channel 1, and the next bit is channel 2, vice versa. The value of this field depends on the region on which the products are sold.
+Wireless Mode   |BF_BINARY |1 |**Bit00-** Infrastructure; **Bit01-** Ad-hoc; **Bit02-**; **Bit03-**; **Bit04-**; **Bit05-**; **Bit06-**; **Bit07-**|
+Encryption      |BF_BINARY |1 |**Bit00-** None; **Bit01-** WEP; **Bit02-** TKIP; **Bit03-** AES; **Bit04-** TKIP&AES|
+Authentication  |BF_BINARY |1 |**Bit00-** Open; **Bit01-** Shared; **Bit02-** Open&Shared; **Bit03-** WPA-PSK; **Bit04-** WPA2; **Bit05-** WPA//WPA2|
+WEP Key Length  |BF_BINARY |1 |**Bit00-** 64bits; **Bit01-** 128bits; **Bit02-** 256bit; **Bit03-**; **Bit04-**; **Bit05-**; **Bit06-**; **Bit07-**|
+WEP Key Format  |BF_BINARY |1 |**Bit00-** ASCII; **Bit01-** Hex; **Bit02-**; **Bit03-**; **Bit04-**; **Bit05-**; **Bit06-**; **Bit07-**|
+WEP Default Key |BF_BINARY |1 |**Bit00-** WEP Key1; **Bit01-** WEP Key2; **Bit02-** WEP Key3; **Bit03-** WEP Key4; **Bit04-**; **Bit05-**; **Bit06-**; **Bit07-**|
+TX Rate         |BF_BINARY |4 |**Bit00-** Auto; **Bit01-** 1M; **Bit02-** 2M; **Bit03-** 5.5M; **Bit04-** 11M; **Bit05-** 6M; **Bit06-** 9M; **Bit07-** 12M; **Bit08-** 18M; **Bit09-** 24M; **Bit10-** 36M; **Bit11-** 48M; **Bit12-** 54M; **Bit13-Bits31** (to be defined)|
+
+* - The default value for these fields depends on product specification.
+
 ###3.9 Set Wireless Settings
 ###3.10 Reset Camera
 ###3.11 Reset Camera to Factory Settings
