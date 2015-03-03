@@ -39,7 +39,7 @@ Or specified device by mac address:
 
 ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
 ------|------|-----------|------------------|-----------------|--------|------|-----------
-0xFDFD|      |0x00A1(161)|Camera MAC address|Camera IP address|0x0000  |0x0001|0x0000
+0xFDFD|      |0x00A1(161)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0000
 
 **[Reply]**
 
@@ -166,6 +166,37 @@ ID  |Time-zone
 83|(GMT+13:00) Nuku'alofa
 
 ###3.2 Set Basic Information
+**[Request]**  
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A2(162)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x00D9 (217)
+**Authentication**|**Set_Basic_Settings**
+
+**Set_Basic_Settings:** with the following data structure
+
+Field name              |Field type|Field length (Byte)|Valid values|Description
+------------------------|----------|-------------------|------------|-----------
+Camera Name             |BF_TEXT   |64|Null-terminated string|Max length is 63. The actual length should depend on camera.
+Camera IP               |BF_BINARY |4 | |IP camera of camera
+Web Port Number         |BF_BINARY |2 | |Port number of camera web server
+Reserved                |BF_BINARY |1 | |reserved
+Specify Customized DNS  |BF_BINARY |1 |**0:** Normal or DNS is given by DHCP server when DHCP enabled; **1:** DNS is specified by user define| |To indicate that Primary DNS and Secondary DNS is assigned by user‟s setting. This value is valid only when DHCP enabled
+Subnet Mask             |BF_BINARY |4 | |The subnet mask
+Default Gateway         |BF_BINARY |4 | |The default gateway
+Primary DNS             |BF_BINARY |4 | |The primary DNS
+Secondary DNS           |BF_BINARY |4 | |The secondary DNS
+DHCP                    |BF_BINARY |1 | |Enabling camera DHCP. If the value is “true” (0x01), the value of these fields should be ignored: “Camera IP”, “Subnet Mask”, “Default Gateway”
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00A2(162)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**|
+
+Ret code: 0->OK, else Error code
+
 ###3.3 User Verification
 ###3.4 Change Administrator’s ID and Password
 ###3.5 Query Supported Optional Functions
