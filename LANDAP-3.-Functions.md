@@ -310,6 +310,36 @@ DDNS Providers List|BF_TEXT|Max 200|Null-terminated string of ASCII character|Th
 * - The default value for these fields depends on product specification.
 
 ###3.7 Set Network Advanced Settings
+**[Request]**  
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A7(167)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0144 (324)
+**Authentication**|**Set_Advance_Network**
+
+**Set_Advance_Network:** with the following data structure
+
+Field name              |Field type|Field length (Byte)|Valid values|Description
+------------------------|----------|-------------------|------------|-----------
+PPPoE User‟s Authentication Update|N/A|1|**0:** Do not change PPPoE user‟s id and password; **1:** Commit new PPPoE user‟s id and password|This flag is indicated of whether the value in field “PPPoE” User‟s ID” and “PPPoE User‟s Password” is need to commit to camera.
+PPPoE User‟s ID|BF_TEXT|64|Null-terminated string of ASCII character|The ID for using with PPPoE service (in plain-text).Maximum length of character is 63.
+PPPoE User‟s Password   |BF_TEXT|64|Null-terminated string of ASCII character|The ID for using with PPPoE service (in plain-text).Maximum length of character is 63.
+Advanced Network Settings|BF_BINARY|1|**Bit00:** UPnP Setting (0- Turn off; 1- Turn on); **Bit01:** DDNS Setting (0- Turn off; 1- Turn on); **Bit02:** PPPoE Setting (0- Turn off; 1- Turn on)|Advanced network settings. These flags indicate the current settings of advanced network related services
+Advanced Network Settings Mask|BF_BINARY|1|**Bit00:** UPnP Mask (0- OFF; 1- ON); **Bit01:** DDNS Mask (0- OFF; 1- ON); **Bit02:** PPPoE Mask (0- OFF; 1- ON)|The bit mask of settings of advanced network related services. If the mask bit is OFF, the value of related item in “Advanced Network Settings” would be ignored by camera.
+Set DDNS Provider Index|BF_BINARY|1|**0 – 0xFE:** index of item in DDNS provider list; **0xFF:** Do not change current DDNS provider related settings|The index of DDNS service in “DDNS Providers List”. The “DDNS Providers List” is listed in **“Get Network Advanced Settings”** reply packet. Note: if the value is 0xFF, the field “DDNS User‟s ID” and field “DDNS User‟s Password” should be ignored by camera.
+DDNS User‟s ID|BF_TEXT|64|Null-terminated string of ASCII character|The ID for using with DDNS service (in plain-text). Maximum length of character is 63.
+DDNS User‟s Password|BF_TEXT|64|Null-terminated string of ASCII character|The password for using with DDNS service (in plain-text). Maximum length of character is 63.
+DDNS Server|BF_TEXT|64|Null-terminated string of ASCII character|The domain name of DDNS server. Maximum length of character is 63.
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00A7(167)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**|
+
+Ret code: 0->OK, else Error code
+
 ###3.8 Get Wireless Information
 ###3.9 Set Wireless Settings
 ###3.10 Reset Camera
