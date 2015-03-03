@@ -28,12 +28,18 @@
 
 ###3.1 Discovery
 Search all devices(camera) in the same local network  
-[Request]
+[Request]  
 For all devices:
+
 ID    |Seq\# |OP Code    |MAC         |IP      |Req Mode|PVer  |Body Length
 ------|------|-----------|------------|--------|--------|------|-----------
 0xFDFD|      |0x00A1(161)|FFFFFFFFFFFF|00000000|0x0000  |0x0001|0x0000
+
 Or specified device by mac address:
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A1(161)|Camera MAC address|Camera IP address|0x0000  |0x0001|0x0000
 
 ###3.2 Set Basic Information
 ###3.3 User Verification
