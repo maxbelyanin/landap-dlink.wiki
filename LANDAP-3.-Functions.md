@@ -30,9 +30,9 @@
 Search all devices(camera) in the same local network  
 [Request]
 
-ID    |Seq \#|OP Code    |MAC              |IP         |Req Mode|PVer  |Body Length
+ID    |Seq\#|OP Code    |MAC              |IP         |Req Mode|PVer  |Body Length
 ------|------|-----------|-----------------|-----------|--------|------|-----------
-0xFDFD|      |0x00A1(161)|FF FF FF FF FF FF|00 00 00 00|0x0000  |0x0001|0x0000
+0xFDFD|      |0x00A1(161)|FFFFFFFFFFFF|00000000|0x0000  |0x0001|0x0000
 
 ###3.2 Set Basic Information
 ###3.3 User Verification
