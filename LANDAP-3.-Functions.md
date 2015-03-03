@@ -46,7 +46,34 @@ ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |B
 ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |Body Length
 ------|------|-----------|------------------|-----------------|--------|------|-----------
 0xFEEE|      |0x00A1(161)|Camera MAC address|Camera IP address|        |0x0001|0x0138 (312)
-      |
+**Device_Information**|
+
+Ret code: 0->OK, else Error code
+
+**Device_Information:** with the following data structure
+
+Field name              |Field type|Field length (Byte)|Valid values|Description|Default value
+------------------------|----------|
+Brand Name              |BF_TEXT   |
+Product Name (OEM Name) |BF_TEXT   |
+Model Name              |BF_TEXT   |
+Version                 |BF_TEXT   |
+Product Type            |BF_BINARY |
+Product HW Specification|BF_BINARY |
+MAC Address             |BF_BINARY |
+Camera Name             |BF_TEXT   |
+Camera IP               |BF_BINARY |
+Web Port Number         |BF_BINARY |
+Reserved                |BF_BINARY |
+Specify Customized DNS  |BF_BINARY |
+Subnet Mask             |BF_BINARY |
+Default Gateway         |BF_BINARY |
+Primary DNS             |BF_BINARY |
+Secondary DNS           |BF_BINARY |
+DHCP                    |BF_BINARY |
+Date-time               |BF_TEXT   |
+Time-zone               |BF_BINARY |
+Daylight Saving Time    |BF_BINARY |
 
 ###3.2 Set Basic Information
 ###3.3 User Verification
