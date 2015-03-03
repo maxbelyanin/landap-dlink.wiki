@@ -198,8 +198,82 @@ ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |B
 Ret code: 0->OK, else Error code
 
 ###3.3 User Verification
+**[Request]**  
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A3(163)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**|
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00A3(163)|Camera MAC address|Camera IP address|        |0x0001|0x0004
+**User_Privilege**|
+
+Ret code: 0->OK, else Error code
+
+**User_Privilege:** with the following data structure
+
+Field name              |Field type|Field length (Byte)|Valid values|Description|Default value
+------------------------|----------|-------------------|------------|-----------|-------------
+Privilege               |BF_BINARY |4|**1:** (Admin); **2:** (User)|User‟s privilege|2
+
 ###3.4 Change Administrator’s ID and Password
+**[Request]**  
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A4(164)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0100 (256)
+**Authentication**|**Change_ID**
+
+**Change_ID:** with the following data structure
+
+Field name              |Field type|Field length (Byte)|Valid values|Description
+------------------------|----------|-------------------|------------|-----------
+Encrypted ID            |BF_TEXT   |64|Null-terminated string|With Bas64 encoding
+Encrypted Password      |BF_TEXT   |64|Null-terminated string|With Bas64 encoding
+
+**Note:** Some camera model may not support changing administrator‟s identification
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00A4(164)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**|
+
+Ret code: 0->OK, else Error code
+
 ###3.5 Query Supported Optional Functions
+**[Request]**  
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A5(165)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Ret Code|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00A5(165)|Camera MAC address|Camera IP address|        |0x0001|Maximum length:0x00F0(240)
+**List of supported optional functions**|
+
+Ret code: 0->OK, else Error code
+
+**List of supported optional functions:** with the following data structure
+
+Field name              |Field type|Field length (Byte)|Valid values|Description|Default value
+------------------------|----------|-------------------|------------|-----------|-------------
+OP Code1                |BF_BINARY |2|                 |            |           |
+OP Code2                |BF_BINARY |2|                 |            |           |
+...                     |
+EOL                     |BF_BINARY |2|                 |0           |End of list|0
+
+**Note:** The OP code of “basic functions”(i.e. 0x00A1-0x00A5) should not be listed here
+
 ###3.6 Get Network Advanced Information
 ###3.7 Set Network Advanced Settings
 ###3.8 Get Wireless Information
