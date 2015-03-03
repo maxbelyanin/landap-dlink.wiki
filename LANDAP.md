@@ -1,1 +1,1 @@
-[СОДЕРЖАНИЕ](/maxbelyanin/web_bd/wiki/Home)
+[СОДЕРЖАНИЕ](/maxbelyanin/landap-dlink/wiki/Home)
