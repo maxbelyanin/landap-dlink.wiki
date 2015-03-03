@@ -45,6 +45,12 @@ Authentication information is required with all **Request Message** (except the 
 >>>>-------------------------------|--------------------------------
 >>>>0(64b)                         |64(64b)
 
+**Field type (The type of field include):**
+  * BF_TEXT: utf-8 encoded Null-terminated string. Some text only accept ASCII characters;
+  * BF_BINARY: fixed length binary values.
+
+**\*Note:** The body of some functions may have variable length. While implementing LANDAP with camera, the total length of each packet(include header and body) should keep within 1000 bytes.
+
 ##2.2 Message Functions
 The function is determined by **OP Code**  
 **Basic functions** (all devices support):
