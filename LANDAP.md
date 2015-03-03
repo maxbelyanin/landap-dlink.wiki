@@ -2,8 +2,8 @@
   * [LANDAP](/maxbelyanin/landap-dlink/wiki/LANDAP)
 
 ***
-* 1 [Overview](/maxbelyanin/landap-dlink/wiki/LANDAP/LANDAP-Overview)  
-* [2. Protocol description](/maxbelyanin/landap-dlink/wiki/LANDAP/LANDAP-2.Protocol-description)  
+* [1. Overview](/maxbelyanin/landap-dlink/wiki/LANDAP/LANDAP-Overview)  
+* [2. Protocol description](/maxbelyanin/landap-dlink/wiki/LANDAP-2.Protocol-description)  
   * 2.1 Message Formats  
   * 2.2 Message Functions  
   * 2.3 Setting result  
