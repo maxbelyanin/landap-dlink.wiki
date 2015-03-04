@@ -610,6 +610,24 @@ ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |B
 Ret code: 0->OK, else Error code
 
 ###3.17 Initiate Wireless Site-survey
+This function is for camera to initiate wireless site survey procedure. The camera response the time should wait by client to get site-survey result afterward.  
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00B1(177)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**|
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00B1(177)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**|
+
+Ret code: 0->OK, else Error code  
+Note: Some camera need a period of time for doing site-survey function. Client use this function to inform camera to initiate the site-survey procedure. While camera receiving this request, it will response **Execution_Status** immediately to client. Then client should refer to the field “Wait Timer” in **Execution_Status** and should wait at least enough time before calling “Get Wireless Site-survey Information” to get the result of site-survey.
+
 ###3.18 Commit Settings
 ###3.19 Start WPS procedure
 ###3.20 Polling WPS status
