@@ -384,6 +384,36 @@ TX Rate         |BF_BINARY |4 |**Bit00-** Auto; **Bit01-** 1M; **Bit02-** 2M; **
 * - The default value for these fields depends on product specification.
 
 ###3.9 Set Wireless Settings
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00A9(169)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x016E (366)
+**Authentication**|**Set_Wireless**
+
+**Set_Wireless:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description
+----------------|----------|-------------------|------------|-----------
+Enable Wireless |BF_BINARY |1 |**0:** Disabled; **1:** Enabled|Wireless function status
+Wireless Channel|BF_BINARY |1 |**0:** Auto, **otherwise** the number of channel|The channel of wireless. Note: only supported channels can be set.
+SSID            |BF_TEXT   |36|Null-terminated string|The SSID of wireless Note: The actual length limit for SSID is 32
+Wireless Settings|BF_BINARY |4 |**Bit00~03:** Wireless Mode (0-Infrastructure; 1-Ad-hoc); **Bit04~07:** Encryption (0-None; 1-WEP; 2-TKIP; 3-AES; 4-TKIP&AES); **Bit08~11:** Authentication (0-Open; 1-Shared; 2-Open and Shared; 3-WPA-PSK; 4-WPA2; 5-WPA/WPA2); **Bit12~15:** WEP Key Length (0-64bits; 1-128bits); **Bit16~19:** WEP Key Format (0-ASCII; 1-Hex); **Bit20~23:** WEP Default Key (0-WEP Key1; 1-WEP Key2; 2-WEP Key3; 3-WEP Key4); **Bit24~27:** TX Rate (0-Auto; 1-1M; 2-2M; 3-5.5M; 4-11M; 5-6M; 6-9M; 7-12M; 8-18M; 9-24M; 10-36M; 11-48M; 12-54M)|The value of wireless settings. Note: Please refer to Get Wireless Settings function for the valid value of each field.
+WEP Key1        |BF_TEXT   |32|Null-terminated string|The Key1 of WEP Note: The actual length limit for WEP key is 26
+WEP Key2        |BF_TEXT   |32|Null-terminated string|The Key2 of WEP Note: The actual length limit for WEP key is 26
+WEP Key3        |BF_TEXT   |32|Null-terminated string|The Key3 of WEP Note: The actual length limit for WEP key is 26
+WEP Key4        |BF_TEXT   |32|Null-terminated string|The Key4 of WEP Note: The actual length limit for WEP key is 26
+WPA Key         |BF_TEXT   |68|Null-terminated string|The Key of WPA Note: The actual length limit for WPA key is 64
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00A9(169)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**
+
+Ret code: 0->OK, else Error code
+
 ###3.10 Reset Camera
 ###3.11 Reset Camera to Factory Settings
 ###3.12 Get System Date-time
