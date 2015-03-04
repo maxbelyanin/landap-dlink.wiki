@@ -415,7 +415,39 @@ ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |B
 Ret code: 0->OK, else Error code
 
 ###3.10 Reset Camera
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00AA(170)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00AA(170)|Camera MAC address|Camera IP address|        |0x0001|0x0010 (16)
+**Execution_Status**
+
+Ret code: 0->OK, else Error code
+
 ###3.11 Reset Camera to Factory Settings
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00AB(171)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00AB(171)|Camera MAC address|Camera IP address|        |0x0001|0x0010 (16)
+**Execution_Status**
+
+Ret code: 0->OK, else Error code
+
 ###3.12 Get System Date-time
 ###3.13 Set System Date-time
 ###3.14 Get Wireless Site-survey Information
