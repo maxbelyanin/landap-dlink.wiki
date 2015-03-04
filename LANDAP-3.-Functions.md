@@ -629,7 +629,92 @@ Ret code: 0->OK, else Error code
 Note: Some camera need a period of time for doing site-survey function. Client use this function to inform camera to initiate the site-survey procedure. While camera receiving this request, it will response **Execution_Status** immediately to client. Then client should refer to the field “Wait Timer” in **Execution_Status** and should wait at least enough time before calling “Get Wireless Site-survey Information” to get the result of site-survey.
 
 ###3.18 Commit Settings
+Force camera commit the previous settings sent.  
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00C0(192)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**|
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00C0(192)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**|
+
+Ret code: 0->OK, else Error code  
+Note: Some camera will not apply the settings given by the client via LANDAP‟s command. It needs the client to send this command „commit‟ to force camera adopt the settings being sent. Once the client found that camera support this command, it should issue this command to camera after other settings command being sent.
+
 ###3.19 Start WPS procedure
+Call this function to initiate camera‟s WPS procedure.  
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00C1(193)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x008C (140)
+**Authentication**|**WPS_Initial**
+
+**WPS_Initial:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description
+----------------|----------|-------------------|------------|-----------
+WPS mode|BF_BINARY|1|**1:** PIN mode; **2:** PBC mode|The mode of the WPS procedure being initiated. The value should not be 0
+PIN Code|BF_TEXT|11|Null-terminated string. Max length of|PIN code from „00000000‟ ~ „99999999‟. The value is only valid in PIN mode. Note: The maximum length of PIN code is 8.
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00C1(193)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**
+
+Ret code: 0->OK, else Error code
+
+Note: If the procedure is being initiated successfully, camera should return a „WPS Handle‟ to client by attached in the field „Extension‟ of „Execution_Status‟. This WPS will be used in the following command “Polling WPS status”  
+**Execution_Status:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description
+----------------|----------|-------------------|------------|-----------
+Error Setting Num|BF_BINARY|4
+Operation Status|BF_BINARY|4
+Wait Timer|BF_BINARY|
+Extension|BF_BINARY|4| |Value of WPS handle. Command “Polling WPS status” will use this value to check the procedure status
+
 ###3.20 Polling WPS status
+Poll the status of WPS procedure being executed.  
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00C2(194)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080(128)
+**Authentication**|**WPS Handle**
+
+**WPS_Handle:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description
+----------------|----------|-------------------|------------|-----------
+Handle|BF_BINARY|4| |This value is gotten from camera by command “Start WPS Procedure”. Please refer to 3.18.
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00C2(194)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**
+
+Ret code: 0->OK, else Error code
+
+Note: The camera use Execution_Status to response the procedure. If the camera can‟t recognize the handle value in request packet, camera would not reply any response.  
+**Execution_Status:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description
+----------------|----------|-------------------|------------|-----------
+Error Setting Num|BF_BINARY|4| |Indicate of the reason of failure of WPS procedure.
+Operation Status|BF_BINARY|4|**0:** Done; **2:** Wait|**Done:** means WPS successfully done. **Wait:** means that client should keep waiting WPS procedure.
+Wait Timer|BF_BINARY|4|0
+Extension|BF_BINARY|4|0
+
 ###3.21 Get WPS PIN Code
 ###3.22 Query Network Status
