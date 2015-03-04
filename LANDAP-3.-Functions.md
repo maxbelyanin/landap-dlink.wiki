@@ -547,7 +547,68 @@ Reply Message Header|\<first 20 sites list\>|0x0000|0xFFFF
 Reply Message Header|\<last 10 sites list\> |0x0000|0x0000
 
 ###3.15 Get Simple Wireless Settings
+This function is an easier version of getting wireless settings.  
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00AF(175)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**|
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00AF(175)|Camera MAC address|Camera IP address|        |0x0001|0x006C(108)
+**Wireless_Simple_Setting**|
+
+Ret code: 0->OK, else Error code  
+**Wireless_Simple_Setting:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description|Default value
+----------------|----------|-------------------|------------|-----------|-------------
+Enable Wireless|BF_BINARY|1|**0:** Disabled; **1:** Enabled| |0
+SSID|BF_TEXT|36|Null-terminated string|The SSID of wireless Note: The actual length limit for SSID is 32|
+Wireless Mode|BF_BINARY|1|**0:** Infrastructure; **1:** Ad-hoc|
+Wireless Channel|BF_BINARY|1|**0:** Auto, **otherwise** the number of channel.|Current channel of wireless being set.|0
+Authentication|BF_BINARY|1|**0:** Open; **1:** Shared; **2:** Open & Shared; **3:** WPA-PSK; **4:** WPA2; **5:** WPA/WPA2|Authentication method|0
+Encryption|BF_BINARY|1|**0:** None; **1:** WEP; **2:** TKIP; **3:** AES; **4:** TKIP&AES|Encryption method|0
+Key|BF_TEXT|65|Null-terminated string|The general key. Maximum length of character is 64
+Encryption capability supported by camera|BF_BINARY|1|**Bit00**-None; **Bit01**-WEP; **Bit02**-TKIP; **Bit03**-AES;**Bit04**-TKIP&AES|The possible options of encryption supported by camera. The field is the combination of the option bit mask. Each bit mask means whether the method can be applied by the camera
+Authentication capability supported by camera|BF_BINARY|1|**Bit00**-Open; **Bit01**-Shared; **Bit02**-Open & Shared; **Bit03**-WPA-PSK; **Bit04**-WPA2; **Bit05**-WPA/WPA2|The possible options of authentication supported by camera. The field is the combination of the option bit mask. Each bit mask means whether the method can be applied by the camera.
+
+* -	The default value for these fields depends on product specification.
+
 ###3.16 Set Simple Wireless Settings
+This function is an easier version of setting wireless.  
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00B0(176)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x00EC(236)
+**Authentication**|**Wireless_Simple_Setting**
+
+**Wireless_Simple_Setting:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description
+----------------|----------|-------------------|------------|-----------
+Enable Wireless|BF_BINARY|1|**0:** disabled; **1:** enabled
+SSID|BF_TEXT|36|Null-terminated string|The SSID of wireless Note: The actual length limit for SSID is 32
+Wireless Mode|BF_BINARY|1|**0:** infrastructure; **1:** ad-hoc
+Wireless Channel|BF_BINARY|1|**0:** Auto, **otherwise** the number of channel|Select channel of wireless
+Authentication|BF_BINARY|1|**0:** Open; **1:** Shared; **2:** Open & Shared; **3:** WPA-PSK; **4:** WPA2; **5:** WPA/WPA2|Authentication method
+Encryption|BF_BINARY|1|**0:** None; **1:** WEP; **2:** TKIP; **3:** AES; **4:** TKIP&AES|Encryption method
+Key|BF_TEXT|67|Null-terminated string|The general key. Maximum length of character is 64
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00B0(176)|Camera MAC address|Camera IP address|        |0x0001|0x0010(16)
+**Execution_Status**
+
+Ret code: 0->OK, else Error code
+
 ###3.17 Initiate Wireless Site-survey
 ###3.18 Commit Settings
 ###3.19 Start WPS procedure
