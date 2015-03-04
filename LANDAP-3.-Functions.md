@@ -507,6 +507,45 @@ ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |B
 Ret code: 0->OK, else Error code  
 
 ###3.14 Get Wireless Site-survey Information
+
+Get site-survey result from camera. Camera will response wireless station list to client Note: Some camera may ask client calling “Initiate Wireless Site-survey” function before this function being requested.  
+**[Request]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFDFD|      |0x00AE(174)|Camera MAC address|Camera IP address|0x7777  |0x0001|0x0080 (128)
+**Authentication**|
+
+**[Reply]**
+
+ID    |Seq\# |OP Code    |MAC               |IP               |Req Mode|PVer  |Body Length
+------|------|-----------|------------------|-----------------|--------|------|-----------
+0xFEEE|      |0x00AE(174)|Camera MAC address|Camera IP address|        |0x0001|***
+**Wireless_Station_List**
+
+Ret code: 0->OK, else Error code  
+**Wireless_Station_List:** with the following data structure
+
+Field name      |Field type|Field length (Byte)|Valid values|Description|Default value
+----------------|----------|-------------------|------------|-----------|-------------
+Site1 SSID|BF_TEXT|33|Null-terminated string|Maximum character length is 32
+Site1 Signal Strength|BF_BINARY|1|0-100|Signal strength of site surveyed. The higher value mean stronger signal.
+Site1 Wireless Settings|BF_BINARY|2|**Bit00~03:** Wireless Mode(0-Infrastructure; 1-Ad-hoc); **Bit04~07:** Encryption(0-None;1-WEP; 2-TKIP; 3-AES; 4-TKIP&AES; 15-Unsupported); **Bit08~11:** Authentication(0-Open; 1-Shared; 2-Open and Shared; 3-WPA-PSK;4-WPA2; 5-WPA/WPA2; 15-Unsupported); **Bit12~15:** Channel(0~15-Channel; 1~16)|Related wireless settings of Site1
+Site2 SSID|BF_TEXT|33|Null-terminated string|Maximum character length is 32
+Site2 Signal Strength|BF_BINARY|1|0-100|Signal strength of site surveyed. The higher value mean stronger signal.
+Site2 Wireless Settings|BF_BINARY|2|**Bit00~03:** Connection (0-Infrastructure; 1-Ad-hoc); **Bit04~07:** Encryption (0-None; 1-WEP; 2-TKIP; 3-AES; 4-TKIP&AES; 15-Unsupported); **Bit08~11:** Authentication(0-Open; 1-Shared; 2-Open and Shared; 3-WPA-PSK; 4-WPA2; 5-WPA/WPA2; 15-Unsupported); **Bit12~15:** Channel(0~15-Channel; 1~16)|Related wireless settings of Site2
+...| | | |(Maximum number of site per packet: 20 sites)|
+Reserved|BF_BINARY|2| |Reserve for future use|0
+CNT/EOL|BF_BINARY|2| |CNT: List is to be continued in next packet. EOL: End of list See *|CNT:0xFFFF; EOL:0x0000
+
+* - Note: For example, if camera found 30 wireless sites, the following messages will be replied:  
+Replay message header
+
+Reply Message Header| |Last 4 bytes| |
+--------------------|---------------------|------|------
+Reply Message Header|\<first 20 sites list\>|0x0000|0xFFFF
+Reply Message Header|\<last 10 sites list\> |0x0000|0x0000
+
 ###3.15 Get Simple Wireless Settings
 ###3.16 Set Simple Wireless Settings
 ###3.17 Initiate Wireless Site-survey
